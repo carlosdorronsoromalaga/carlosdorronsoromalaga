@@ -1,7 +1,7 @@
 <a href="https://carlosdorronsoromalaga.com">
   <picture>
     <source media="(max-width: 640px)" srcset="assets/header-m.svg">
-    <img src="assets/header.svg" width="100%" alt="Carlos Dorronsoro Málaga. Business. Problem. Software. Industrial engineer in Madrid. I build software for congresses, for local businesses and for my own job search.">
+    <img src="assets/header.svg" width="100%" alt="Carlos Dorronsoro Málaga. Business. Problem. Software. Build, learn, iterate, build.">
   </picture>
 </a>
 

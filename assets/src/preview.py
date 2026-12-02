@@ -20,8 +20,8 @@ req = urllib.request.Request(
     {'Authorization': f'bearer {os.environ["GITHUB_TOKEN"]}', 'Accept': 'application/vnd.github+json'})
 body = urllib.request.urlopen(req, timeout=30).read().decode()
 
-BIO = 'Industrial engineer in Madrid. I build software for congresses, for local businesses and for my own job search.'
-STATUS = ('🔴', 'Rolling out Kenna')
+BIO = 'Build → learn → iterate → build.'
+STATUS = ('🛠️', 'Kenna, ApplyBoard and websites for local businesses')
 PINS = [  # proposal
     ('kenna', 'Kenna: a 15-second note at a congress becomes an alert on the right phone. In production since Sept 2026.', '', 'showcase'),
     ('world-cup-game', 'A World Cup prediction game for companies, with a live leaderboard. 3 companies, 250+ players.', '', 'showcase'),

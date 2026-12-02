@@ -163,18 +163,33 @@ PING = '''.ping { transform-box: fill-box; transform-origin: center; animation: 
 # ── 1. Header ────────────────────────────────────────────────
 NAME = 'Carlos Dorronsoro Málaga'
 WORDS = 'Business. Problem. Software.'
-HEAD_SUB = 'Industrial engineer. I build software for congresses, for local businesses and for my own job search.'
-HEAD_ALT = f'{NAME}. {WORDS} {HEAD_SUB} Madrid.'
+LOOP = ['Build', 'Learn', 'Iterate', 'Build']
+HEAD_ALT = f'{NAME}. {WORDS} Build, learn, iterate, build.'
+
+
+def loop(x, y, words, size, fill, arrow):
+    """Words joined by drawn arrows (the font subsets have no arrow glyph)."""
+    out, cx, aw = [], x, size * 1.15
+    for i, w in enumerate(words):
+        out.append(t(f'{cx:.1f}', y, w, 'Is5', size, fill))
+        cx += width(w, 'Is5', size)
+        if i < len(words) - 1:
+            ax, ay = cx + size * .45, y - size * .33
+            out.append(f'<path d="M{ax:.1f} {ay:.1f} h{aw:.1f} m-{size * .3:.1f} -{size * .26:.1f} '
+                       f'l{size * .3:.1f} {size * .26:.1f} l-{size * .3:.1f} {size * .26:.1f}" fill="none" '
+                       f'stroke="{arrow}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>')
+            cx += aw + size * .9
+    return '\n'.join(out)
 
 
 def header():
     W, H = 880, 300
     b = [desk(W, H)]
-    b.append(kicker(48, 62, 'Builder · Madrid', FOIL))
+    b.append(kicker(48, 62, 'Builder', FOIL))
     b.append(f'<rect x="48" y="76" width="36" height="1.5" fill="{FOIL}" opacity=".7"/>')
     b.append(t(45, 140, NAME, 'Fr', 50, LIGHT, track=-.02))
     b.append(t(47, 184, WORDS, 'FrI', 26, FOIL, track=-.005))
-    b.append(t(48, 222, HEAD_SUB, 'Is4', 16, '#ebe5d9b3'))
+    b.append(loop(48, 224, LOOP, 17, '#ebe5d9cc', FOIL))
     b.append(f'<rect x="48" y="250" width="{W - 96}" height="1" fill="#ebe5d926"/>')
     b.append(t(48, 280, 'Kenna · ApplyBoard · business digitalization', 'Is5', 14, '#ebe5d9b3'))
     b.append(t(W - 48, 280, 'carlosdorronsoromalaga.com  →', 'Is5', 14, FOIL, anchor='end'))
@@ -183,14 +198,13 @@ def header():
 
 def header_m():
     W, L = 440, 28
-    body = [kicker(L, 50, 'Builder · Madrid', FOIL)]
+    body = [kicker(L, 50, 'Builder', FOIL)]
     body.append(f'<rect x="{L}" y="64" width="32" height="1.5" fill="{FOIL}" opacity=".7"/>')
     for i, ln in enumerate(['Carlos', 'Dorronsoro Málaga']):
         body.append(t(L - 2, 116 + i * 44, ln, 'Fr', 40, LIGHT, track=-.02))
     body.append(t(L - 1, 206, WORDS, 'FrI', 24, FOIL, track=-.005))
-    p3, y = para(L, 246, HEAD_SUB, 'Is4', 15.5, '#ebe5d9b3', W - 2 * L)
-    body.append(p3)
-    y += 28
+    body.append(loop(L, 248, LOOP, 17, '#ebe5d9cc', FOIL))
+    y = 248 + 28
     body.append(f'<rect x="{L}" y="{y:.1f}" width="{W - 2 * L}" height="1" fill="#ebe5d926"/>')
     body.append(t(W - L, f'{y + 30:.1f}', 'carlosdorronsoromalaga.com  →', 'Is5', 14, FOIL, anchor='end'))
     H = int(y + 52)
