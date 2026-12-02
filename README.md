@@ -1,67 +1,41 @@
-# Carlos Dorronsoro Málaga 👋
+<a href="https://carlosdorronsoromalaga.com">
+  <picture>
+    <source media="(max-width: 640px)" srcset="assets/header-m.svg">
+    <img src="assets/header.svg" width="100%" alt="Carlos Dorronsoro Málaga. Business. Problem. Software. Industrial engineer in Madrid. I build software for congresses, for local businesses and for my own job search.">
+  </picture>
+</a>
 
-**Building AI-powered products from idea to execution.**
+<a href="https://kenna.live/landing/en">
+  <picture>
+    <source media="(max-width: 640px)" srcset="assets/kenna-m.svg">
+    <img src="assets/kenna.svg" width="100%" alt="Kenna, in production for companies since September 2026. A 15-second note in a congress hallway becomes an alert on the right person's phone while the visitor is still in the building. ESCRS 2026, London: 114 people captured, 70 alerts delivered, 0 lost, 0.4 s from capture to alert.">
+  </picture>
+</a>
 
----
+<a href="https://carlosdorronsoromalaga.com/projects/applyboard">
+  <picture>
+    <source media="(max-width: 640px)" srcset="assets/applyboard-m.svg">
+    <img src="assets/applyboard.svg" width="100%" alt="ApplyBoard, in use, multi-user: a job search that mostly runs itself. It finds offers every day, scores each one with AI against a profile, writes a tailored CV and cover letter and tracks every application. 28,000+ offers scored, 10+ users, 3 jobs found through it.">
+  </picture>
+</a>
 
-## 🌐 Portfolio
+<sub>ApplyBoard runs on a patched fork of the open-source <a href="https://github.com/Pickle-Pixel/ApplyPilot">ApplyPilot</a>.</sub>
 
-→ https://carlosdorronsoromalaga.com
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/business-m.svg">
+  <img src="assets/business.svg" width="100%" alt="Business digitalization. Babel Translations, a translation agency: its 2008 site stopped working and I rebuilt it as a static site from archive.org, in 4 languages. A cleaning business run by a self-employed cleaner: name, brand and website, in progress.">
+</picture>
 
-My personal website reflects how I think, build and approach problems.
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/more-m.svg">
+  <img src="assets/more.svg" width="100%" alt="Dorris: cardiovascular risk that goes unseen in primary care, built in 3 days with a team at the 8th Boehringer Ingelheim Spain hackathon, November 2026. World Cup game: a prediction game for companies, used live by 3 companies during the 2026 World Cup, 250+ players, built in under two weeks.">
+</picture>
 
-It’s actively being improved and evolves as I develop new projects.
+<sub>Try the <a href="https://dorris-demo.onrender.com/sistemas/ap-madrid.html">Dorris demo</a> (synthetic data, takes a minute to wake up) or read about the <a href="https://carlosdorronsoromalaga.com/projects/world-cup">World Cup game</a>.</sub>
 
----
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/activity-m.svg">
+  <img src="assets/activity.svg" width="100%" alt="Activity on GitHub across every project, private repositories included, rebuilt every day.">
+</picture>
 
-## 🚀 What I’m building
-
-- 🤖 **EVA** — AI companion for the elderly *(private, in development)*  
-  → focused on voice interaction, accessibility and real-world usability  
-
-- 📚 **EduPath** — AI learning programme generator *(in development)*  
-  → already validated through real use cases, currently being structured and scaled  
-
-- 💼 **JobAgent** — AI job search automation *(private, in development)*  
-  → currently in use, being extended with LinkedIn integration  
-
-- 🌍 **World Cup Prediction App** — built end-to-end with AI  
-  → currently in final development phase, launching soon  
-
----
-
-## ⚡ Focus
-
-- AI product development  
-- AI adoption & strategy  
-- Turning ideas into real-world execution  
-
----
-
-## 🧠 Approach
-
-I build by combining structured thinking with AI-driven execution.
-
-- Start from real-world problems  
-- Break them down into clear systems  
-- Use AI to design and accelerate solutions  
-- Test in reality, not in theory  
-- Continuously refine through iteration  
-
----
-
-## 🌉 Positioning
-
-I operate at the intersection of:
-
-- Business  
-- Technology  
-- Execution  
-- People  
-
----
-
-## 📫 Contact
-
-- LinkedIn: https://www.linkedin.com/in/carlos-dorronsoro-malaga/
-- Email: carlos.dorronsoro.malaga@gmail.com
+<p align="center"><samp><a href="https://carlosdorronsoromalaga.com">website</a> · <a href="https://www.linkedin.com/in/carlos-dorronsoro-malaga/">linkedin</a> · <a href="mailto:carlos.dorronsoro.malaga@gmail.com">email</a></samp></p>
