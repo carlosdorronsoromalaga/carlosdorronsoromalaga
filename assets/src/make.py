@@ -10,7 +10,7 @@ one for phones (440 px, file name ending in -m). The README swaps them with
 <picture> and a max-width media query, so the text stays readable on a phone.
 
     python assets/src/make.py            all cards
-    python assets/src/make.py activity   only the activity card (the daily Action)
+    python assets/src/make.py activity   only the activity card (not in the README any more)
 
 The activity card reads GitHub's public contribution calendar (needs GITHUB_TOKEN in the
 environment, or --calendar file.json with a saved GraphQL answer).
@@ -403,17 +403,15 @@ BIZ_KICK = 'Helping small businesses go digital'
 BIZ = [
     dict(name='Babel Translations', status='Rebuilt · Oct 2026',
          line='A translation agency in Madrid since 1999. Its 2008 site went down in October when the host moved '
-              'to PHP 8. I rebuilt it as a static site: same texts, same addresses, nothing to patch.',
-         items=[('4', 'languages'), ('92', 'old links kept'), ('0', 'cookies or trackers')]),
+              'to PHP 8. I rebuilt it as a static site: same texts, same addresses, nothing to patch.'),
     dict(name='A cleaning business', status='In progress',
          line='A self-employed cleaner with clients going back 20 years and no website, only a business card. '
-              'Name, brand and a site with one page per service, made to be found on Google and by AI assistants.',
-         items=[('20', 'years of clients'), ('0', 'websites before'), ('7', 'service pages')]),
+              'Name, brand and a site with one page per service, made to be found on Google and by AI assistants.'),
 ]
 BIZ_ALT = ('Helping small businesses go digital. Babel Translations, a translation agency in Madrid since 1999: '
-           'its 2008 site went down when the host moved to PHP 8, rebuilt as a static site in 4 languages, keeping '
-           '92 old links, with no cookies or trackers. A self-employed cleaner with clients going back 20 years and '
-           'no website: name, brand and a site with one page per service, in progress.')
+           'its 2008 site went down when the host moved to PHP 8, so I rebuilt it as a static site with the same texts '
+           'and addresses. A cleaning business: a self-employed cleaner with clients going back 20 years and no website. '
+           'Name, brand and a site with one page per service, in progress.')
 
 
 def biz_entry(x, y, w, e, lh=1.45):
@@ -421,10 +419,9 @@ def biz_entry(x, y, w, e, lh=1.45):
     sw = width(e['status'], 'Is5', 11) + 18
     out.append(f'<rect x="{x}" y="{y + 14}" width="{sw:.1f}" height="21" rx="10.5" fill="none" stroke="{ACCENT}66"/>')
     out.append(t(f'{x + sw / 2:.1f}', y + 28.5, e['status'], 'Is5', 11, ACCENT, anchor='middle'))
-    p, yy = para(x, y + 64, e['line'], 'Is4', 14, INK_2, w, lh=lh)
+    p, yy = para(x, y + 66, e['line'], 'Is4', 15, INK, w, lh=lh)
     out.append(p)
-    out.append(stats(x, round(yy + 50, 1), e['items'], w / 3, num=26, lab=11.5))
-    return '\n'.join(out), yy + 50 + 22
+    return '\n'.join(out), yy
 
 
 def business():
@@ -438,7 +435,7 @@ def business():
         out, yy = biz_entry(x, py + 92, colw, e)
         body.append(out)
         bottom = max(bottom, yy)
-    ph = bottom + 30 - py
+    ph = bottom + 40 - py
     H = int(ph + 2 * py)
     body.insert(1, f'<rect x="{L + colw + 24}" y="{py + 70}" width="1" height="{ph - 100}" fill="{RULE}"/>')
     svg('business', W, H, '\n'.join([desk(W, H), paper(px, py, pw, ph)] + body), BIZ_ALT)
@@ -455,8 +452,8 @@ def business_m():
             body.append(f'<rect x="{L}" y="{y - 34:.1f}" width="{R - L}" height="1" fill="{RULE}"/>')
         out, y = biz_entry(L, round(y, 1), R - L, e)
         body.append(out)
-        y += 70
-    ph = y - 44 - py
+        y += 78
+    ph = y - 50 - py
     H = int(ph + 2 * py)
     svg('business-m', W, H, '\n'.join([desk(W, H), paper(px, py, pw, ph)] + body), BIZ_ALT)
 
@@ -724,9 +721,10 @@ def descifrator_m():
 if __name__ == '__main__':
     args = sys.argv[1:]
     cal = args[args.index('--calendar') + 1] if '--calendar' in args else None
-    if 'activity' not in args:
+    if 'activity' in args:  # the activity card is no longer in the README; kept here in case it comes back
+        d = activity_data(cal)
+        activity(d); activity_m(d)
+    else:
         header(); header_m(); kenna(); kenna_m(); applyboard(); applyboard_m()
         business(); business_m(); descifrator(); descifrator_m()
         worldcup_wide(); worldcup_m(); worldcup()
-    d = activity_data(cal)
-    activity(d); activity_m(d)

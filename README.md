@@ -23,7 +23,7 @@
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/business-m.svg">
-  <img src="assets/business.svg" width="100%" alt="Helping small businesses go digital. Babel Translations, a translation agency in Madrid since 1999: its 2008 site went down when the host moved to PHP 8, rebuilt as a static site in 4 languages, keeping 92 old links, with no cookies or trackers. A self-employed cleaner with clients going back 20 years and no website: name, brand and a site with one page per service, in progress.">
+  <img src="assets/business.svg" width="100%" alt="Helping small businesses go digital. Babel Translations, a translation agency in Madrid since 1999: its 2008 site went down when the host moved to PHP 8, so I rebuilt it as a static site with the same texts and addresses. A cleaning business: a self-employed cleaner with clients going back 20 years and no website. Name, brand and a site with one page per service, in progress.">
 </picture>
 
 <picture>
@@ -37,10 +37,5 @@
     <img src="assets/worldcup-wide.svg" width="100%" alt="World Cup game: the office pool, without the spreadsheet. A prediction game for companies with a live leaderboard, used live by 3 companies during the 2026 World Cup, 250+ players, built in under two weeks.">
   </picture>
 </a>
-
-<picture>
-  <source media="(max-width: 640px)" srcset="assets/activity-m.svg">
-  <img src="assets/activity.svg" width="100%" alt="Activity on GitHub across every project, private repositories included, rebuilt every day.">
-</picture>
 
 <p align="center"><samp><a href="https://carlosdorronsoromalaga.com">website</a> · <a href="https://www.linkedin.com/in/carlos-dorronsoro-malaga/">linkedin</a> · <a href="mailto:carlos.dorronsoro.malaga@gmail.com">email</a></samp></p>
