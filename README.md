@@ -12,7 +12,7 @@
   </picture>
 </a>
 
-<a href="https://carlosdorronsoromalaga.com/projects/applyboard">
+<a href="https://applyboard.netlify.app/alta/">
   <picture>
     <source media="(max-width: 640px)" srcset="assets/applyboard-m.svg">
     <img src="assets/applyboard.svg" width="100%" alt="ApplyBoard, in use, multi-user: a job search that mostly runs itself. It finds offers every day, scores each one with AI against a profile, writes a tailored CV and cover letter and tracks every application. 28,000+ offers scored, 10+ users, 3 jobs found through it.">
@@ -23,15 +23,20 @@
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/business-m.svg">
-  <img src="assets/business.svg" width="100%" alt="Business digitalization. Babel Translations, a translation agency: its 2008 site stopped working and I rebuilt it as a static site from archive.org, in 4 languages. A cleaning business run by a self-employed cleaner: name, brand and website, in progress.">
+  <img src="assets/business.svg" width="100%" alt="Helping small businesses go digital. Babel Translations, a translation agency in Madrid since 1999: its 2008 site went down when the host moved to PHP 8, rebuilt as a static site in 4 languages, keeping 92 old links, with no cookies or trackers. A self-employed cleaner with clients going back 20 years and no website: name, brand and a site with one page per service, in progress.">
 </picture>
 
 <picture>
-  <source media="(max-width: 640px)" srcset="assets/more-m.svg">
-  <img src="assets/more.svg" width="100%" alt="Dorris: cardiovascular risk that goes unseen in primary care, built in 3 days with a team at the 8th Boehringer Ingelheim Spain hackathon, November 2026. World Cup game: a prediction game for companies, used live by 3 companies during the 2026 World Cup, 250+ players, built in under two weeks.">
+  <source media="(max-width: 640px)" srcset="assets/descifrator-m.svg">
+  <img src="assets/descifrator.svg" width="100%" alt="Descifrator, in progress with a genealogist since October 2026: family history from the parish books. Find: one search across 9 archives, 3,618 records. Read, next: a first draft of old handwriting with every doubt marked. Connect: a family tree where every link cites its source, 693 people. The right record comes first in 90% of 21 real searches, against 52% on FamilySearch.">
 </picture>
 
-<sub>Try the <a href="https://dorris-demo.onrender.com/sistemas/ap-madrid.html">Dorris demo</a> (synthetic data, takes a minute to wake up) or read about the <a href="https://carlosdorronsoromalaga.com/projects/world-cup">World Cup game</a>.</sub>
+<a href="https://porramundial.maalimetrics.com/">
+  <picture>
+    <source media="(max-width: 640px)" srcset="assets/worldcup-m.svg">
+    <img src="assets/worldcup-wide.svg" width="100%" alt="World Cup game: the office pool, without the spreadsheet. A prediction game for companies with a live leaderboard, used live by 3 companies during the 2026 World Cup, 250+ players, built in under two weeks.">
+  </picture>
+</a>
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/activity-m.svg">

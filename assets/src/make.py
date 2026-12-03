@@ -191,7 +191,7 @@ def header():
     b.append(t(47, 184, WORDS, 'FrI', 26, FOIL, track=-.005))
     b.append(loop(48, 224, LOOP, 17, '#ebe5d9cc', FOIL))
     b.append(f'<rect x="48" y="250" width="{W - 96}" height="1" fill="#ebe5d926"/>')
-    b.append(t(48, 280, 'Kenna · ApplyBoard · business digitalization', 'Is5', 14, '#ebe5d9b3'))
+    b.append(t(48, 280, 'Kenna · ApplyBoard · small businesses · Descifrator', 'Is5', 14, '#ebe5d9b3'))
     b.append(t(W - 48, 280, 'carlosdorronsoromalaga.com  →', 'Is5', 14, FOIL, anchor='end'))
     svg('header', W, H, '\n'.join(b), HEAD_ALT)
 
@@ -399,17 +399,21 @@ def kenna_m():
 
 
 # ── 4. Business digitalization ───────────────────────────────
+BIZ_KICK = 'Helping small businesses go digital'
 BIZ = [
     dict(name='Babel Translations', status='Rebuilt · Oct 2026',
-         line='A translation agency. Its 2008 site stopped working when the hosting moved to PHP 8. I rebuilt it as a static site from what archive.org kept.',
-         items=[('4', 'languages'), ('313', 'files rescued'), ('0', 'databases')]),
+         line='A translation agency in Madrid since 1999. Its 2008 site went down in October when the host moved '
+              'to PHP 8. I rebuilt it as a static site: same texts, same addresses, nothing to patch.',
+         items=[('4', 'languages'), ('92', 'old links kept'), ('0', 'cookies or trackers')]),
     dict(name='A cleaning business', status='In progress',
-         line='Name, brand and website for a self-employed cleaner: garages, offices, building entrances, floors and small repairs.',
-         items=[('7', 'services'), ('6', 'brand sheets'), ('22', 'photos picked')]),
+         line='A self-employed cleaner with clients going back 20 years and no website, only a business card. '
+              'Name, brand and a site with one page per service, made to be found on Google and by AI assistants.',
+         items=[('20', 'years of clients'), ('0', 'websites before'), ('7', 'service pages')]),
 ]
-BIZ_ALT = ('Business digitalization. Babel Translations, a translation agency: its 2008 site stopped working, '
-           'rebuilt as a static site from archive.org, in 4 languages. A cleaning business run by a self-employed cleaner: '
-           'name, brand and website, in progress.')
+BIZ_ALT = ('Helping small businesses go digital. Babel Translations, a translation agency in Madrid since 1999: '
+           'its 2008 site went down when the host moved to PHP 8, rebuilt as a static site in 4 languages, keeping '
+           '92 old links, with no cookies or trackers. A self-employed cleaner with clients going back 20 years and '
+           'no website: name, brand and a site with one page per service, in progress.')
 
 
 def biz_entry(x, y, w, e, lh=1.45):
@@ -424,25 +428,27 @@ def biz_entry(x, y, w, e, lh=1.45):
 
 
 def business():
-    W, H = 880, 340
-    px, py, pw, ph = 22, 20, W - 44, H - 40
-    b = [desk(W, H), paper(px, py, pw, ph)]
+    W = 880
+    px, py, pw = 22, 20, W - 44
     L = px + 34
-    b.append(kicker(L, py + 44, 'Business digitalization', ACCENT))
     colw = (pw - 68 - 48) / 2
+    body, bottom = [kicker(L, py + 44, BIZ_KICK, ACCENT)], 0
     for i, e in enumerate(BIZ):
         x = L + i * (colw + 48)
-        if i:
-            b.append(f'<rect x="{x - 24}" y="{py + 70}" width="1" height="{ph - 100}" fill="{RULE}"/>')
-        b.append(biz_entry(x, py + 92, colw, e)[0])
-    svg('business', W, H, '\n'.join(b), BIZ_ALT)
+        out, yy = biz_entry(x, py + 92, colw, e)
+        body.append(out)
+        bottom = max(bottom, yy)
+    ph = bottom + 30 - py
+    H = int(ph + 2 * py)
+    body.insert(1, f'<rect x="{L + colw + 24}" y="{py + 70}" width="1" height="{ph - 100}" fill="{RULE}"/>')
+    svg('business', W, H, '\n'.join([desk(W, H), paper(px, py, pw, ph)] + body), BIZ_ALT)
 
 
 def business_m():
     W = 440
     px, py, pw = 14, 14, W - 28
     L, R = px + 24, px + pw - 24
-    body = [kicker(L, py + 40, 'Business digitalization', ACCENT)]
+    body = [kicker(L, py + 40, BIZ_KICK, ACCENT)]
     y = py + 88
     for i, e in enumerate(BIZ):
         if i:
@@ -545,21 +551,7 @@ def applyboard_m():
         PING + '\n' + run_css('abrun', R - L - 68))
 
 
-# ── 6. Dorris and the World Cup game, on one desk ────────────
-def levels(x, y, w):
-    """Risk levels, low to very high, with a marker that climbs to 'high'."""
-    names = ['low', 'moderate', 'high', 'very high']
-    gap = 6
-    sw = (w - gap * 3) / 4
-    out = []
-    for i, n in enumerate(names):
-        sx = x + i * (sw + gap)
-        out.append(f'<rect x="{sx:.1f}" y="{y + 8}" width="{sw:.1f}" height="12" rx="6" fill="{ACCENT}" opacity="{.18 + i * .27:.2f}"/>')
-        out.append(t(f'{sx + sw / 2:.1f}', y + 40, n, 'Is5', 12, INK_2, anchor='middle'))
-    out.append(f'<path class="climb" d="M{x + sw / 2 - 6:.1f} {y - 4} h12 l-6 9 z" fill="{INK}"/>')
-    return '\n'.join(out)
-
-
+# ── 6. The World Cup game ────────────────────────────────────
 def board(x, y, w):
     """A leaderboard where the second row keeps overtaking the first."""
     out, rows = [], [(.86, 'a'), (.74, 'b'), (.58, '')]
@@ -572,29 +564,20 @@ def board(x, y, w):
     return '\n'.join(out)
 
 
-SMALL = [
-    dict(kick='Hackathon · Nov 2026', title='Dorris',
-         line='Cardiovascular risk that goes unseen in primary care. 8th Boehringer Ingelheim Spain hackathon.',
-         anim=levels, items=[('3', 'days'), ('155', 'tests'), ('204', 'commits')],
-         stack=['Python', 'FastAPI', 'pandas', 'SCORE2']),
-    dict(kick='Built · 2026', title='World Cup game',
-         line='A prediction game for companies, live during the 2026 World Cup.', anim=board,
-         items=[('3', 'companies'), ('250+', 'players'), ('< 2', 'weeks to build')],
-         stack=['Supabase', 'HTML', 'JavaScript']),
-]
-SEG = (PIPE_W - 18) / 4 + 6
-MORE_CSS = (
-    f'.climb {{ animation: climb 5s cubic-bezier(.5,0,.3,1) infinite; }}\n'
-    f'@keyframes climb {{ 0%, 15% {{ transform: translateX(0); }} 35%, 45% {{ transform: translateX({SEG:.2f}px); }} '
-    f'65%, 90% {{ transform: translateX({2 * SEG:.2f}px); }} 100% {{ transform: translateX(0); }} }}\n'
+WC = dict(kick='Used live · World Cup 2026', title='World Cup game',
+          sub='The office pool, without the spreadsheet.',
+          line="A prediction game for companies: everyone's picks, a live leaderboard, a chat and an admin "
+               'panel for the results. Three companies ran their own pool during the 2026 World Cup.',
+          short='A prediction game for companies, live during the 2026 World Cup.', anim=board,
+          items=[('3', 'companies'), ('250+', 'players'), ('< 2', 'weeks to build')],
+          stack=['Supabase', 'HTML', 'JavaScript'])
+WC_CSS = (
     '.a, .b { animation-duration: 5s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.3,.7,.2,1); }\n'
     '.a { animation-name: down; } .b { animation-name: up; }\n'
     '@keyframes down { 0%, 40% { transform: none; } 50%, 90% { transform: translateY(20px); } 100% { transform: none; } }\n'
     '@keyframes up { 0%, 40% { transform: none; } 50%, 90% { transform: translateY(-20px); } 100% { transform: none; } }')
-MORE_ALT = ('Dorris: cardiovascular risk that goes unseen in primary care, built in 3 days with a team at the 8th '
-            'Boehringer Ingelheim Spain hackathon, November 2026; 155 tests, 204 commits. World Cup game: a prediction '
-            'game for companies with a live leaderboard, used live by 3 companies during the 2026 World Cup, 250+ '
-            'players, built in under two weeks.')
+WC_ALT = ('World Cup game: the office pool, without the spreadsheet. A prediction game for companies with a live '
+          'leaderboard, used live by 3 companies during the 2026 World Cup, 250+ players, built in under two weeks.')
 
 
 def small_card(x, y, w, h, c):
@@ -602,35 +585,140 @@ def small_card(x, y, w, h, c):
     L = x + 26
     b.append(kicker(L, y + 38, c['kick'], ACCENT))
     b.append(t(L - 1, y + 80, c['title'], 'Fr', 34, INK, track=-.015))
-    b.append(para(L, y + 108, c['line'], 'Is4', 14, INK_2, w - 52)[0])
+    b.append(para(L, y + 108, c['short'], 'Is4', 14, INK_2, w - 52)[0])
     b.append(c['anim'](L + 14, y + 150, PIPE_W))
     b.append(stats(L, y + 236, c['items'], (w - 52) / 3, num=28))
     b.append(chips(L, y + h - 20, c['stack']))
     return '\n'.join(b)
 
 
-def more():
-    W, H = 880, 336
-    b = [desk(W, H)]
-    b.append(small_card(18, 16, 412, H - 32, SMALL[0]))
-    b.append(small_card(450, 16, 412, H - 32, SMALL[1]))
-    svg('more', W, H, '\n'.join(b), MORE_ALT, MORE_CSS, ('Fr', 'Is4', 'Is5', 'Is6'))
+def worldcup_wide():
+    W, H = 880, 330
+    px, py, pw, ph = 22, 20, W - 44, H - 40
+    b = [desk(W, H), paper(px, py, pw, ph)]
+    L = px + 34
+    b.append(kicker(L, py + 44, WC['kick'], ACCENT))
+    b.append(t(L - 2, py + 96, WC['title'], 'Fr', 42, INK, track=-.02))
+    b.append(t(L, py + 128, WC['sub'], 'FrI', 20, INK_2))
+    b.append(para(L, py + 166, WC['line'], 'Is4', 14.5, INK, 480)[0])
+    b.append(stats(L, py + 252, WC['items'], 0, num=30))
+    fx, fw = 600, 214
+    b.append(t(fx, py + 64, 'LEADERBOARD', 'Is6', 10, INK_2, track=.14))
+    b.append(f'<g transform="translate({fx} {py + 86}) scale(1.6)">{board(0, 0, 200)}</g>')
+    b.append(chips(fx, py + ph - 34, WC['stack'], maxw=fw))
+    svg('worldcup-wide', W, H, '\n'.join(b), WC_ALT, WC_CSS)
 
 
-def more_m():
-    W, ch = 440, 304
-    H = 16 + 2 * ch + 18 + 16
-    b = [desk(W, H)]
-    b.append(small_card(14, 16, W - 28, ch, SMALL[0]))
-    b.append(small_card(14, 16 + ch + 18, W - 28, ch, SMALL[1]))
-    svg('more-m', W, H, '\n'.join(b), MORE_ALT, MORE_CSS, ('Fr', 'Is4', 'Is5', 'Is6'))
+def worldcup_m():
+    W = 440
+    px, py, pw = 14, 14, W - 28
+    L, R = px + 24, px + pw - 24
+    body = [kicker(L, py + 40, WC['kick'], ACCENT, size=10.5)]
+    body.append(t(L - 2, py + 90, WC['title'], 'Fr', 38, INK, track=-.02))
+    body.append(t(L, py + 120, WC['sub'], 'FrI', 18, INK_2))
+    p, y = para(L, py + 158, WC['line'], 'Is4', 15, INK, R - L)
+    body.append(p)
+    body.append(f'<g transform="translate({L} {y + 34:.1f}) scale(1.5)">{board(0, 0, 220)}</g>')
+    y += 34 + 70 + 52
+    body.append(stats(L, round(y, 1), WC['items'], (R - L) / 3, num=30))
+    body.append(chips(L, round(y + 62, 1), WC['stack'], maxw=R - L))
+    ph = y + 62 + 22 - py
+    H = int(ph + 2 * py)
+    svg('worldcup-m', W, H, '\n'.join([desk(W, H), paper(px, py, pw, ph)] + body), WC_ALT, WC_CSS)
 
 
 def worldcup():
     """The World Cup card on its own, for the world-cup-game showcase repo."""
     W, H = 460, 336
-    b = [desk(W, H), small_card(18, 16, W - 36, H - 32, SMALL[1])]
-    svg('worldcup', W, H, '\n'.join(b), MORE_ALT.split('World Cup game: ')[1], MORE_CSS, ('Fr', 'Is4', 'Is5', 'Is6'))
+    b = [desk(W, H), small_card(18, 16, W - 36, H - 32, WC)]
+    svg('worldcup', W, H, '\n'.join(b), WC_ALT, WC_CSS, ('Fr', 'Is4', 'Is5', 'Is6'))
+
+
+# ── 7. Descifrator ───────────────────────────────────────────
+DES_KICK = 'In progress · with a genealogist · since Oct 2026'
+DES_SUB = 'Family history, from the parish books.'
+DES_LINE = ('A genealogist can spend hours in an archive looking for one baptism. FamilySearch has most of the '
+            'records, but misses them when a surname is spelled another way.')
+DES_STEPS = [
+    ('Find', 'Now', 'One search across 9 archives. Spellings and duplicates merged. 3,618 records so far.'),
+    ('Read', 'Next', 'A first draft of old handwriting, with every doubt marked for a person to check.'),
+    ('Connect', 'Now', 'A family tree where every link cites its source. 693 people in it.'),
+]
+DES_NEXT = 'Next: from one surname to a whole valley.'
+DES_ALT = ('Descifrator, in progress with a genealogist since October 2026: family history from the parish books. '
+           'Find: one search across 9 archives, 3,618 records, spellings and duplicates merged. Read, next: a first '
+           'draft of old handwriting with every doubt marked. Connect: a family tree where every link cites its '
+           'source, 693 people. The right record comes first in 90% of 21 real searches, against 52% on FamilySearch.')
+DES_CSS = PING + '''
+.grow { transform-box: fill-box; transform-origin: left center; animation: grow 1.6s cubic-bezier(.3,.7,.2,1) .3s both; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }'''
+
+
+def steps(x, y, w, gap=58, size=13.5):
+    out = []
+    for i, (verb, when, text) in enumerate(DES_STEPS):
+        ry = y + i * gap
+        out.append(t(x, ry, verb, 'Fr', 22, INK, track=-.01))
+        out.append(t(x, ry + 18, when.upper(), 'Is6', 9.5, ACCENT if when == 'Now' else INK_2, track=.16))
+        out.append(para(x + 100, ry - 3, text, 'Is4', size, INK_2, w - 100, lh=1.4)[0])
+    return '\n'.join(out), y + (len(DES_STEPS) - 1) * gap
+
+
+def bars(x, y, w):
+    """How often the right record comes first: Descifrator against FamilySearch."""
+    out = [t(x, y, 'RIGHT RECORD FIRST', 'Is6', 9.5, '#f2eee699', track=.14)]
+    for i, (name, pct, fill) in enumerate([('Descifrator', 90, ACCENT), ('FamilySearch', 52, '#f2eee655')]):
+        ry = y + 40 + i * 58
+        out.append(t(x, ry, name, 'Is5', 12, '#f2eee6cc'))
+        out.append(t(x + w, ry + 2, f'{pct}%', 'Fr', 26, '#f2eee6', anchor='end'))
+        out.append(f'<rect x="{x}" y="{ry + 12}" width="{w}" height="10" rx="5" fill="#f2eee61a"/>')
+        out.append(f'<rect class="grow" x="{x}" y="{ry + 12}" width="{w * pct / 100:.1f}" height="10" rx="5" fill="{fill}"/>')
+    out.append(t(x, y + 150, '21 real searches, same records', 'Is4', 10.5, '#f2eee688'))
+    return '\n'.join(out)
+
+
+def descifrator():
+    W = 880
+    px, py, pw = 22, 20, W - 44
+    L = px + 34
+    b = [kicker(L, py + 44, DES_KICK, ACCENT, dot=True)]
+    b.append(t(L - 2, py + 98, 'Descifrator', 'Fr', 46, INK, track=-.02))
+    b.append(t(L, py + 130, DES_SUB, 'FrI', 21, INK_2))
+    p, y = para(L, py + 170, DES_LINE, 'Is4', 15, INK, 480)
+    b.append(p)
+    b.append(f'<rect x="{L}" y="{y + 24:.1f}" width="480" height="1" fill="{RULE}"/>')
+    s, y = steps(L, y + 62, 480)
+    b.append(s)
+    b.append(t(L, f'{y + 64:.1f}', DES_NEXT, 'FrI', 17, ACCENT))
+    fx, fy, fw, fh = 600, py + 26, 214, 196
+    b.append(f'<g filter="url(#lift)"><rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" rx="18" fill="#232026"/></g>')
+    b.append(bars(fx + 20, fy + 34, fw - 40))
+    b.append(stats(fx + 4, fy + fh + 62, [('3,618', 'records'), ('9', 'archives')], 0, num=30))
+    b.append(stats(fx + 4, fy + fh + 132, [('693', 'people in the tree')], 0, num=30))
+    ph = y + 64 + 34 - py
+    H = int(ph + 2 * py)
+    svg('descifrator', W, H, '\n'.join([desk(W, H), paper(px, py, pw, ph)] + b), DES_ALT, DES_CSS)
+
+
+def descifrator_m():
+    W = 440
+    px, py, pw = 14, 14, W - 28
+    L, R = px + 24, px + pw - 24
+    body = [kicker(L, py + 40, 'In progress · since Oct 2026', ACCENT, dot=True, size=10.5)]
+    body.append(t(L - 2, py + 92, 'Descifrator', 'Fr', 42, INK, track=-.02))
+    body.append(t(L, py + 124, DES_SUB, 'FrI', 19, INK_2))
+    p, y = para(L, py + 164, DES_LINE, 'Is4', 15.5, INK, R - L)
+    body.append(p)
+    fy = y + 30
+    body.append(f'<rect x="{L}" y="{fy:.1f}" width="{R - L}" height="196" rx="18" fill="#232026"/>')
+    body.append(bars(L + 22, round(fy + 34, 1), R - L - 44))
+    y = fy + 196 + 56
+    s, y = steps(L, round(y, 1), R - L, gap=76, size=13.5)
+    body.append(s)
+    body.append(t(L, f'{y + 76:.1f}', DES_NEXT, 'FrI', 17, ACCENT))
+    ph = y + 76 + 30 - py
+    H = int(ph + 2 * py)
+    svg('descifrator-m', W, H, '\n'.join([desk(W, H), paper(px, py, pw, ph)] + body), DES_ALT, DES_CSS)
 
 
 if __name__ == '__main__':
@@ -638,6 +726,7 @@ if __name__ == '__main__':
     cal = args[args.index('--calendar') + 1] if '--calendar' in args else None
     if 'activity' not in args:
         header(); header_m(); kenna(); kenna_m(); applyboard(); applyboard_m()
-        business(); business_m(); more(); more_m(); worldcup()
+        business(); business_m(); descifrator(); descifrator_m()
+        worldcup_wide(); worldcup_m(); worldcup()
     d = activity_data(cal)
     activity(d); activity_m(d)
